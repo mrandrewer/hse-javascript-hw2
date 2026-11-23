@@ -1,10 +1,9 @@
-const characters = [
-  { name: 'мечник', health: 10 },
-  { name: 'маг', health: 100 },
-  { name: 'маг', health: 0 },
-  { name: 'лучник', health: 0 },
-];
+/* eslint-disable no-unused-vars */
+import Archer from './characters/Archer';
+import Warrior from './characters/Warrior';
+import Mage from './characters/Mage';
+import Dwarf from './characters/Dwarf';
+import Crossbowman from './characters/Crossbowman';
+import Demiurge from './characters/Demiurge';
 
-const alive = characters.filter((item) => item.health > 0);
-
-export default alive;
+export default function play() { }
