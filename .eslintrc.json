@@ -1,12 +1,13 @@
 {
-    "extends": [
-        "airbnb-base"
-    ],
-    "env": {
-        "browser": true,
-        "es2021": true
-    },
-    "ignorePatterns": [
-        "dist/"
-    ]
+  "extends": [
+    "airbnb-base"
+  ],
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2021": true
+  },
+  "ignorePatterns": [
+    "dist/"
+  ]
 }
