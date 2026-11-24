@@ -5,7 +5,8 @@
   "scripts": {
     "build": "webpack",
     "start": "http-server dist -p 8080",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "jest --coverage"
   },
   "keywords": [
     "rpg",
@@ -35,5 +36,19 @@
   },
   "dependencies": {
     "core-js": "^3.51.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/js/weapons/**/*.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 70,
+        "statements": 70,
+        "functions": 70,
+        "branches": 70
+      }
+    }
   }
 }
