@@ -165,6 +165,41 @@ describe('Player', () => {
     expect(player.weapon).toBeInstanceOf(Arm);
   });
 
+  test('tryAttack не наносит урон при недостаточной дальности оружия', () => {
+    const player = new Player(0, 'Игрок');
+    const enemy = new Player(5, 'Враг');
+    jest.spyOn(enemy, 'takeAttack');
+
+    player.tryAttack(enemy);
+
+    expect(enemy.takeAttack).not.toHaveBeenCalled();
+  });
+
+  test('tryAttack наносит рассчитанный урон врагу', () => {
+    const player = new Player(0, 'Игрок');
+    const enemy = new Player(1, 'Враг');
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
+    jest.spyOn(player, 'getDamage').mockReturnValue(10);
+    jest.spyOn(enemy, 'takeAttack');
+
+    player.tryAttack(enemy);
+
+    expect(enemy.takeAttack).toHaveBeenCalledWith(10);
+  });
+
+  test('tryAttack удваивает урон и отталкивает врага при общей позиции', () => {
+    const player = new Player(1, 'Игрок');
+    const enemy = new Player(1, 'Враг');
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
+    jest.spyOn(player, 'getDamage').mockReturnValue(10);
+    jest.spyOn(enemy, 'takeAttack');
+
+    player.tryAttack(enemy);
+
+    expect(enemy.position).toBe(2);
+    expect(enemy.takeAttack).toHaveBeenCalledWith(20);
+  });
+
   test('chooseEnemy выбирает живого противника с минимальным life', () => {
     const player = new Player(0, 'Игрок');
     const first = new Player(1, 'Первый');

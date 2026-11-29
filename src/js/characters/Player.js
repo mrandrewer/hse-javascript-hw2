@@ -94,4 +94,25 @@ export default class Player {
 
     this.weapon = this.getNextWeapon() || new Arm();
   }
+
+  tryAttack(enemy) {
+    const distance = Math.abs(enemy.position - this.position);
+
+    if (distance > this.weapon.range) {
+      return;
+    }
+
+    this.weapon.takeDamage(10 * this.getLuck());
+
+    const damage = this.getDamage(distance);
+
+    if (enemy.position === this.position) {
+      enemy.moveRight(1);
+      enemy.takeAttack(damage * 2);
+    } else {
+      enemy.takeAttack(damage);
+    }
+
+    this.checkWeapon();
+  }
 }
