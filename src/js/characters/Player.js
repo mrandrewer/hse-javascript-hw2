@@ -137,4 +137,19 @@ export default class Player {
       this.moveLeft(this.position - enemy.position);
     }
   }
+
+  turn(players) {
+    if (this.isDead()) {
+      return;
+    }
+
+    const enemy = this.chooseEnemy(players);
+
+    if (!enemy) {
+      return;
+    }
+
+    this.moveToEnemy(enemy);
+    this.tryAttack(enemy);
+  }
 }

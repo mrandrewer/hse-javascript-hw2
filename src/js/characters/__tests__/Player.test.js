@@ -252,4 +252,28 @@ describe('Player', () => {
 
     expect(player.position).toBe(5);
   });
+
+  test('turn выбирает врага, двигается к нему и атакует', () => {
+    const player = new Player(0, 'Игрок');
+    const enemy = new Player(5, 'Враг');
+
+    jest.spyOn(player, 'chooseEnemy').mockReturnValue(enemy);
+    jest.spyOn(player, 'moveToEnemy');
+    jest.spyOn(player, 'tryAttack');
+
+    player.turn([player, enemy]);
+
+    expect(player.moveToEnemy).toHaveBeenCalledWith(enemy);
+    expect(player.tryAttack).toHaveBeenCalledWith(enemy);
+  });
+
+  test('turn пропускает мёртвого игрока', () => {
+    const player = new Player(0, 'Игрок');
+    player.life = 0;
+    jest.spyOn(player, 'chooseEnemy');
+
+    player.turn([player]);
+
+    expect(player.chooseEnemy).not.toHaveBeenCalled();
+  });
 });
