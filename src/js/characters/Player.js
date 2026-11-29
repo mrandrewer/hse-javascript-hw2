@@ -63,4 +63,26 @@ export default class Player {
       this.moveRight(distance);
     }
   }
+
+  isAttackBlocked() {
+    return this.getLuck() > (100 - this.luck) / 100;
+  }
+
+  dodged() {
+    const dodgeThreshold = (100 - this.agility - this.speed * 3) / 100;
+    return this.getLuck() > dodgeThreshold;
+  }
+
+  takeAttack(damage) {
+    if (this.isAttackBlocked()) {
+      this.weapon.takeDamage(damage);
+      return;
+    }
+
+    if (this.dodged()) {
+      return;
+    }
+
+    this.takeDamage(damage);
+  }
 }

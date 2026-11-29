@@ -113,6 +113,37 @@ describe('Player', () => {
     expect(player.dodged()).toBe(false);
   });
 
+  test('takeAttack наносит урон оружию при блокировании', () => {
+    const player = new Player(0, 'Игрок');
+    jest.spyOn(player, 'isAttackBlocked').mockReturnValue(true);
+    const { durability } = player.weapon;
+
+    player.takeAttack(10);
+
+    expect(player.weapon.durability).toBe(durability - 10);
+    expect(player.life).toBe(100);
+  });
+
+  test('takeAttack не наносит урон при уклонении', () => {
+    const player = new Player(0, 'Игрок');
+    jest.spyOn(player, 'isAttackBlocked').mockReturnValue(false);
+    jest.spyOn(player, 'dodged').mockReturnValue(true);
+
+    player.takeAttack(10);
+
+    expect(player.life).toBe(100);
+  });
+
+  test('takeAttack наносит обычный урон при отсутствии блокировки и уклонения', () => {
+    const player = new Player(0, 'Игрок');
+    jest.spyOn(player, 'isAttackBlocked').mockReturnValue(false);
+    jest.spyOn(player, 'dodged').mockReturnValue(false);
+
+    player.takeAttack(10);
+
+    expect(player.life).toBe(90);
+  });
+
   test('checkWeapon переключает оружие после поломки', () => {
     const player = new Player(0, 'Игрок');
     player.weapon = new Knife();
