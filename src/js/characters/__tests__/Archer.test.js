@@ -25,13 +25,12 @@ describe('Archer', () => {
     expect(archer.weapon).toBeInstanceOf(Bow);
   });
 
-  test('weaponStack содержит Bow, Knife и Arm', () => {
+  test('weaponStack содержит оставшиеся Knife и Arm после извлечения Bow', () => {
     const archer = new Archer(0, 'Лучник');
 
     expect(archer.weaponStack.map((weapon) => weapon.constructor)).toEqual([
-      Arm,
       Knife,
-      Bow,
+      Arm,
     ]);
   });
 

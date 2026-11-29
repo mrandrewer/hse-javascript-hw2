@@ -21,13 +21,12 @@ describe('Mage', () => {
     expect(mage.weapon).toBeInstanceOf(Staff);
   });
 
-  test('weaponStack содержит Staff, Knife и Arm', () => {
+  test('weaponStack содержит оставшиеся Knife и Arm после извлечения Staff', () => {
     const mage = new Mage(0, 'Маг');
 
     expect(mage.weaponStack.map((weapon) => weapon.constructor)).toEqual([
-      Arm,
       Knife,
-      Staff,
+      Arm,
     ]);
   });
 

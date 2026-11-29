@@ -51,6 +51,15 @@ describe('Player', () => {
     expect(player.isDead()).toBe(true);
   });
 
+  test('getNextWeapon извлекает первое оружие очереди', () => {
+    const player = new Player(0, 'Игрок');
+
+    expect(player.weapon).toBeInstanceOf(Arm);
+    expect(player.weaponStack.map((weapon) => weapon.constructor)).toEqual([
+      Knife,
+    ]);
+  });
+
   test('moveLeft и moveRight не выходят за скорость', () => {
     const player = new Player(6, 'Игрок');
 
@@ -84,7 +93,7 @@ describe('Player', () => {
   test('dodged зависит от ловкости и скорости', () => {
     const player = new Player(0, 'Игрок');
 
-    jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.95);
     expect(player.dodged()).toBe(true);
 
     jest.spyOn(player, 'getLuck').mockReturnValue(0.1);

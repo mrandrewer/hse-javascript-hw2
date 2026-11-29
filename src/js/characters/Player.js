@@ -2,5 +2,41 @@ import Arm from '../weapons/Arm';
 import Knife from '../weapons/Knife';
 
 export default class Player {
-  weaponStack = [new Knife(), new Arm()];
+  constructor(position, name, weaponStack = [new Arm(), new Knife()]) {
+    this.life = 100;
+    this.magic = 20;
+    this.speed = 1;
+    this.attack = 10;
+    this.agility = 5;
+    this.luck = 10;
+    this.description = 'Игрок';
+    this.position = position;
+    this.name = name;
+    this.weaponStack = weaponStack;
+    this.weapon = this.getNextWeapon();
+  }
+
+  getNextWeapon() {
+    return this.weaponStack.shift();
+  }
+
+  getLuck() {
+    return (Math.random() * 100 + this.luck) / 100;
+  }
+
+  getDamage(distance) {
+    if (distance > this.weapon.range) {
+      return 0;
+    }
+
+    return ((this.attack + this.weapon.getDamage()) * this.getLuck()) / distance;
+  }
+
+  takeDamage(damage) {
+    this.life = Math.max(0, this.life - damage);
+  }
+
+  isDead() {
+    return this.life === 0;
+  }
 }
