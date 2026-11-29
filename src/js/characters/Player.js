@@ -76,6 +76,7 @@ export default class Player {
   takeAttack(damage) {
     if (this.isAttackBlocked()) {
       this.weapon.takeDamage(damage);
+      this.checkWeapon();
       return;
     }
 
@@ -84,5 +85,13 @@ export default class Player {
     }
 
     this.takeDamage(damage);
+  }
+
+  checkWeapon() {
+    if (!this.weapon.isBroken()) {
+      return;
+    }
+
+    this.weapon = this.getNextWeapon() || new Arm();
   }
 }

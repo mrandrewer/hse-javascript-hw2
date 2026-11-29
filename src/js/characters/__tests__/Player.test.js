@@ -144,12 +144,23 @@ describe('Player', () => {
     expect(player.life).toBe(90);
   });
 
-  test('checkWeapon переключает оружие после поломки', () => {
+  test('checkWeapon переключает оружие по очереди weaponStack', () => {
     const player = new Player(0, 'Игрок');
-    player.weapon = new Knife();
-    player.weapon.durability = 0;
 
+    player.weapon.durability = 0;
     player.checkWeapon();
+    expect(player.weapon).toBeInstanceOf(Knife);
+
+    player.weapon.durability = 0;
+    player.checkWeapon();
+    expect(player.weapon).toBeInstanceOf(Arm);
+  });
+
+  test('takeAttack переключает сломанное оружие после блокированной атаки', () => {
+    const player = new Player(0, 'Игрок');
+    jest.spyOn(player, 'isAttackBlocked').mockReturnValue(true);
+
+    player.takeAttack(player.weapon.durability);
 
     expect(player.weapon).toBeInstanceOf(Arm);
   });
