@@ -210,11 +210,46 @@ describe('Player', () => {
     expect(player.chooseEnemy([player, first, second])).toBe(second);
   });
 
+  test('chooseEnemy исключает самого игрока и мёртвых противников', () => {
+    const player = new Player(0, 'Игрок');
+    const dead = new Player(1, 'Мёртвый');
+    const alive = new Player(2, 'Живой');
+
+    dead.life = 0;
+    alive.life = 50;
+
+    expect(player.chooseEnemy([player, dead, alive])).toBe(alive);
+  });
+
+  test('chooseEnemy возвращает undefined, если живых противников нет', () => {
+    const player = new Player(0, 'Игрок');
+    const dead = new Player(1, 'Мёртвый');
+    dead.life = 0;
+
+    expect(player.chooseEnemy([player, dead])).toBeUndefined();
+  });
+
   test('moveToEnemy двигается к ближайшему противнику', () => {
     const player = new Player(0, 'Игрок');
 
     player.moveToEnemy({ position: 5 });
 
     expect(player.position).toBe(1);
+  });
+
+  test('moveToEnemy движется влево к противнику слева', () => {
+    const player = new Player(5, 'Игрок');
+
+    player.moveToEnemy({ position: 2 });
+
+    expect(player.position).toBe(4);
+  });
+
+  test('moveToEnemy не меняет позицию при совпадении', () => {
+    const player = new Player(5, 'Игрок');
+
+    player.moveToEnemy({ position: 5 });
+
+    expect(player.position).toBe(5);
   });
 });

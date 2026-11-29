@@ -115,4 +115,26 @@ export default class Player {
 
     this.checkWeapon();
   }
+
+  chooseEnemy(players) {
+    const livingPlayers = players.filter(
+      (player) => player !== this && !player.isDead(),
+    );
+
+    if (livingPlayers.length === 0) {
+      return undefined;
+    }
+
+    return livingPlayers.reduce((enemy, player) => (
+      player.life < enemy.life ? player : enemy
+    ), livingPlayers[0]);
+  }
+
+  moveToEnemy(enemy) {
+    if (enemy.position > this.position) {
+      this.moveRight(enemy.position - this.position);
+    } else if (enemy.position < this.position) {
+      this.moveLeft(this.position - enemy.position);
+    }
+  }
 }
