@@ -4,5 +4,23 @@ import Knife from '../weapons/Knife';
 import Sword from '../weapons/Sword';
 
 export default class Warrior extends Player {
-  weaponStack = [new Arm(), new Knife(), new Sword()];
+  constructor(
+    position,
+    name,
+    weaponStack = [new Sword(), new Knife(), new Arm()],
+  ) {
+    super(position, name, weaponStack);
+    this.life = 120;
+    this.speed = 2;
+    this.description = 'Воин';
+  }
+
+  takeDamage(damage) {
+    if (this.life < 120 / 2 && this.getLuck() > 0.8 && this.magic > 0) {
+      this.magic = Math.max(0, this.magic - damage);
+      return;
+    }
+
+    super.takeDamage(damage);
+  }
 }
