@@ -1,0 +1,121 @@
+import Player from '../Player';
+import Arm from '../../weapons/Arm';
+import Knife from '../../weapons/Knife';
+
+describe('Player', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test('инициализируется начальными характеристиками и координатами', () => {
+    const player = new Player(10, 'Бэтмен');
+
+    expect(player).toMatchObject({
+      life: 100,
+      magic: 20,
+      speed: 1,
+      attack: 10,
+      agility: 5,
+      luck: 10,
+      description: 'Игрок',
+      position: 10,
+      name: 'Бэтмен',
+    });
+    expect(player.weapon).toBeInstanceOf(Arm);
+  });
+
+  test('getLuck использует удачу и случайное число', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0);
+
+    const player = new Player(10, 'Игрок');
+
+    expect(player.getLuck()).toBe(0.1);
+  });
+
+  test('getDamage учитывает удачу, дистанцию и дальность оружия', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0);
+    const player = new Player(10, 'Игрок');
+
+    expect(player.getDamage(1)).toBe((10 + 1) * 0.1);
+    expect(player.getDamage(2)).toBe(0);
+  });
+
+  test('takeDamage не опускает жизнь ниже нуля и isDead работает', () => {
+    const player = new Player(0, 'Игрок');
+
+    player.takeDamage(10);
+    expect(player.life).toBe(90);
+
+    player.takeDamage(100);
+    expect(player.life).toBe(0);
+    expect(player.isDead()).toBe(true);
+  });
+
+  test('moveLeft и moveRight не выходят за скорость', () => {
+    const player = new Player(6, 'Игрок');
+
+    player.moveLeft(5);
+    expect(player.position).toBe(5);
+
+    player.moveRight(5);
+    expect(player.position).toBe(6);
+  });
+
+  test('move выбирает направление по знаку дистанции', () => {
+    const player = new Player(6, 'Игрок');
+
+    player.move(-5);
+    expect(player.position).toBe(5);
+
+    player.move(5);
+    expect(player.position).toBe(6);
+  });
+
+  test('isAttackBlocked зависит от luck', () => {
+    const player = new Player(0, 'Игрок');
+
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
+    expect(player.isAttackBlocked()).toBe(false);
+
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.95);
+    expect(player.isAttackBlocked()).toBe(true);
+  });
+
+  test('dodged зависит от ловкости и скорости', () => {
+    const player = new Player(0, 'Игрок');
+
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
+    expect(player.dodged()).toBe(true);
+
+    jest.spyOn(player, 'getLuck').mockReturnValue(0.1);
+    expect(player.dodged()).toBe(false);
+  });
+
+  test('checkWeapon переключает оружие после поломки', () => {
+    const player = new Player(0, 'Игрок');
+    player.weapon = new Knife();
+    player.weapon.durability = 0;
+
+    player.checkWeapon();
+
+    expect(player.weapon).toBeInstanceOf(Arm);
+  });
+
+  test('chooseEnemy выбирает живого противника с минимальным life', () => {
+    const player = new Player(0, 'Игрок');
+    const first = new Player(1, 'Первый');
+    const second = new Player(2, 'Второй');
+    first.life = 30;
+    second.life = 20;
+
+    expect(player.chooseEnemy([player, first, second])).toBe(second);
+  });
+
+  test('moveToEnemy двигается к ближайшему противнику', () => {
+    const player = new Player(0, 'Игрок');
+
+    player.moveToEnemy({ position: 5 });
+
+    expect(player.position).toBe(1);
+  });
+});

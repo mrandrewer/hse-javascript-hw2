@@ -40,7 +40,8 @@
   "jest": {
     "testEnvironment": "node",
     "collectCoverageFrom": [
-      "src/js/weapons/**/*.js"
+      "src/js/weapons/**/*.js",
+      "src/js/characters/**/*.js"
     ],
     "coverageThreshold": {
       "global": {
