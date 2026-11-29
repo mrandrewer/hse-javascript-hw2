@@ -39,4 +39,28 @@ export default class Player {
   isDead() {
     return this.life === 0;
   }
+
+  moveLeft(distance) {
+    if (distance < 0) {
+      throw new Error('distance должен быть неотрицательным');
+    }
+
+    this.position -= Math.min(distance, this.speed);
+  }
+
+  moveRight(distance) {
+    if (distance < 0) {
+      throw new Error('distance должен быть неотрицательным');
+    }
+
+    this.position += Math.min(distance, this.speed);
+  }
+
+  move(distance) {
+    if (distance < 0) {
+      this.moveLeft(Math.abs(distance));
+    } else {
+      this.moveRight(distance);
+    }
+  }
 }

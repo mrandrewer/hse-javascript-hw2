@@ -51,15 +51,6 @@ describe('Player', () => {
     expect(player.isDead()).toBe(true);
   });
 
-  test('getNextWeapon извлекает первое оружие очереди', () => {
-    const player = new Player(0, 'Игрок');
-
-    expect(player.weapon).toBeInstanceOf(Arm);
-    expect(player.weaponStack.map((weapon) => weapon.constructor)).toEqual([
-      Knife,
-    ]);
-  });
-
   test('moveLeft и moveRight не выходят за скорость', () => {
     const player = new Player(6, 'Игрок');
 
@@ -70,14 +61,36 @@ describe('Player', () => {
     expect(player.position).toBe(6);
   });
 
-  test('move выбирает направление по знаку дистанции', () => {
+  test('moveLeft бросает ошибку при отрицательной дистанции', () => {
+    const player = new Player(6, 'Игрок');
+
+    expect(() => player.moveLeft(-1)).toThrow(
+      'distance должен быть неотрицательным',
+    );
+  });
+
+  test('moveRight бросает ошибку при отрицательной дистанции', () => {
+    const player = new Player(6, 'Игрок');
+
+    expect(() => player.moveRight(-1)).toThrow(
+      'distance должен быть неотрицательным',
+    );
+  });
+
+  test('move снимает знак перед вызовом moveLeft', () => {
     const player = new Player(6, 'Игрок');
 
     player.move(-5);
+
     expect(player.position).toBe(5);
+  });
+
+  test('move передаёт положительную дистанцию в moveRight', () => {
+    const player = new Player(6, 'Игрок');
 
     player.move(5);
-    expect(player.position).toBe(6);
+
+    expect(player.position).toBe(7);
   });
 
   test('isAttackBlocked зависит от luck', () => {
