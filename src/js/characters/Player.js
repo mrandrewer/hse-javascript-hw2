@@ -135,9 +135,22 @@ export default class Player {
       return undefined;
     }
 
-    return livingPlayers.reduce((enemy, player) => (
+    const distanceTo = (enemy) => Math.abs(enemy.position - this.position);
+    const attackReach = this.speed + this.weapon.range;
+    const weakest = livingPlayers.reduce((enemy, player) => (
       player.life < enemy.life ? player : enemy
-    ), livingPlayers[0]);
+    ));
+
+    if (distanceTo(weakest) <= attackReach) {
+      return weakest;
+    }
+
+    // Если до самого слабого не дойти за этот ход, но есть цель в досягаемости - атакуем её
+    const nearest = livingPlayers.reduce((enemy, player) => (
+      distanceTo(player) < distanceTo(enemy) ? player : enemy
+    ));
+
+    return distanceTo(nearest) <= attackReach ? nearest : weakest;
   }
 
   moveToEnemy(enemy) {

@@ -208,7 +208,7 @@ describe('Player', () => {
     },
   );
 
-  test('chooseEnemy выбирает живого противника с минимальным life', () => {
+  test('chooseEnemy выбирает слабейшего в пределах хода и дальности оружия', () => {
     const player = new Player(0, 'Игрок');
     const first = new Player(1, 'Первый');
     const second = new Player(2, 'Второй');
@@ -216,6 +216,34 @@ describe('Player', () => {
     second.life = 20;
 
     expect(player.chooseEnemy([player, first, second])).toBe(second);
+  });
+
+  test('turn атакует ближайшего, если слабейший слишком далеко', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.4);
+    const player = new Player(0, 'Игрок');
+    const weakest = new Player(8, 'Слабейший');
+    const farther = new Player(2, 'Дальний');
+    const nearest = new Player(-1, 'Ближайший');
+    weakest.life = 10;
+
+    player.turn([player, weakest, farther, nearest]);
+
+    expect(nearest.life).toBe(89);
+    expect(farther.life).toBe(100);
+    expect(weakest.life).toBe(10);
+  });
+
+  test('turn идёт к слабейшему, если никого нельзя атаковать за этот ход', () => {
+    const player = new Player(0, 'Игрок');
+    const weakest = new Player(8, 'Слабейший');
+    const nearest = new Player(-3, 'Ближайший');
+    weakest.life = 10;
+
+    player.turn([player, weakest, nearest]);
+
+    expect(player.position).toBe(1);
+    expect(nearest.life).toBe(100);
+    expect(weakest.life).toBe(10);
   });
 
   test('chooseEnemy исключает самого игрока и мёртвых противников', () => {
