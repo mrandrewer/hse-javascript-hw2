@@ -13,6 +13,17 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.js$/i,
+        include: path.resolve(__dirname, 'src'),
+        use: {
+          loader: 'babel-loader',
+          options: {
+            configFile: false,
+            presets: [['@babel/preset-react', { runtime: 'automatic' }]],
+          },
+        },
+      },
+      {
         test: /\.css$/i,
         use: [MiniCssExtractPlugin.loader, 'css-loader'],
       },

@@ -20,6 +20,7 @@ export default function play(players, logger) {
     livingPlayers.forEach((player) => {
       player.turn(participants, logger);
     });
+    logger?.('');
 
     turns += 1;
   }

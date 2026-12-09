@@ -1,3 +1,88 @@
 body {
-  color: #999;
+  margin: 0;
+  background: #f5f5f0;
+  color: #202720;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #d5dad3;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+legend {
+  font-weight: 700;
+}
+
+fieldset p {
+  margin-top: 0;
+}
+
+.fighter-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fighter-row,
+.fighter-choice,
+.fighter-position {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fighter-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.fighter-choice small {
+  color: #4a594a;
+}
+
+.fighter-position input {
+  box-sizing: border-box;
+  width: 5rem;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: #284b38;
+  color: #fff;
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.55;
+}
+
+#battle-result {
+  font-weight: 700;
+}
+
+#battle-log {
+  padding: 1rem;
+  border: 1px solid #d5dad3;
+  border-radius: 0.5rem;
+  background: #fff;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
