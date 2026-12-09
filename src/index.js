@@ -12,22 +12,46 @@ import play, {
 
 const defaultFighters = [
   {
-    Fighter: Warrior, name: 'Алёша Попович', role: 'Воин', position: '0', selected: true,
+    Fighter: Warrior,
+    name: 'Алёша Попович',
+    role: 'Воин',
+    position: '0',
+    selected: true,
   },
   {
-    Fighter: Archer, name: 'Леголас', role: 'Лучник', position: '4', selected: true,
+    Fighter: Archer,
+    name: 'Леголас',
+    role: 'Лучник',
+    position: '4',
+    selected: true,
   },
   {
-    Fighter: Mage, name: 'Гендальф', role: 'Маг', position: '8', selected: true,
+    Fighter: Mage,
+    name: 'Гендальф',
+    role: 'Маг',
+    position: '8',
+    selected: true,
   },
   {
-    Fighter: Dwarf, name: 'Гимли', role: 'Гном', position: '12', selected: false,
+    Fighter: Dwarf,
+    name: 'Гимли',
+    role: 'Гном',
+    position: '12',
+    selected: false,
   },
   {
-    Fighter: Crossbowman, name: 'Вильгельм Телль', role: 'Арбалетчик', position: '16', selected: false,
+    Fighter: Crossbowman,
+    name: 'Вильгельм Телль',
+    role: 'Арбалетчик',
+    position: '16',
+    selected: false,
   },
   {
-    Fighter: Demiurge, name: 'Эру', role: 'Демиург', position: '20', selected: false,
+    Fighter: Demiurge,
+    name: 'Эру',
+    role: 'Демиург',
+    position: '20',
+    selected: false,
   },
 ];
 
@@ -42,7 +66,11 @@ function runBattle(fighters) {
   const winner = play(participants, (message) => messages.push(message));
   const result = winner ? `Победитель — ${winner.name}.` : 'Бой завершился без победителя.';
 
-  return { roster, log: messages.join('\n'), result };
+  return {
+    roster,
+    log: messages.join('\n'),
+    result,
+  };
 }
 
 function App({ initialBattle }) {
