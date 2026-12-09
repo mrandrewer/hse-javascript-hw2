@@ -32,4 +32,14 @@ describe('play', () => {
 
     expect(play([winner, loser])).toBe(winner);
   });
+
+  test('возвращает undefined, если после лимита раундов живы несколько участников', () => {
+    const first = new Player(0, 'Первый');
+    const second = new Player(1000, 'Второй');
+
+    expect(play([first, second])).toBeUndefined();
+    expect(first.position).toBeGreaterThan(0);
+    expect(first.isDead()).toBe(false);
+    expect(second.isDead()).toBe(false);
+  });
 });

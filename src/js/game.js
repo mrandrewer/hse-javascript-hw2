@@ -23,7 +23,8 @@ export default function play(players = []) {
     turns += 1;
   }
 
-  return participants.filter((player) => !player.isDead())[0];
+  const survivors = participants.filter((player) => !player.isDead());
+  return survivors.length === 1 ? survivors[0] : undefined;
 }
 
 export {
