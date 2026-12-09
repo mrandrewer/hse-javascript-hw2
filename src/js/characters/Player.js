@@ -104,9 +104,10 @@ export default class Player {
 
     this.weapon.takeDamage(10 * this.getLuck());
 
-    const damage = this.getDamage(distance);
+    const pointBlank = distance === 0;
+    const damage = this.getDamage(pointBlank ? 1 : distance);
 
-    if (enemy.position === this.position) {
+    if (pointBlank) {
       enemy.moveRight(1);
       enemy.takeAttack(damage * 2);
     } else {

@@ -1,4 +1,6 @@
 import Player from '../Player';
+import Archer from '../Archer';
+import Warrior from '../Warrior';
 import Arm from '../../weapons/Arm';
 import Knife from '../../weapons/Knife';
 
@@ -187,18 +189,22 @@ describe('Player', () => {
     expect(enemy.takeAttack).toHaveBeenCalledWith(10);
   });
 
-  test('tryAttack удваивает урон и отталкивает врага при общей позиции', () => {
-    const player = new Player(1, 'Игрок');
-    const enemy = new Player(1, 'Враг');
-    jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
-    jest.spyOn(player, 'getDamage').mockReturnValue(10);
-    jest.spyOn(enemy, 'takeAttack');
+  test.each([
+    { fighter: 'воина', Fighter: Warrior, remainingLife: 65 },
+    { fighter: 'лучника', Fighter: Archer, remainingLife: 95 },
+  ])(
+    'tryAttack для $fighter удваивает урон и отталкивает врага в упор',
+    ({ Fighter, remainingLife }) => {
+      jest.spyOn(Math, 'random').mockReturnValue(0.4);
+      const player = new Fighter(1, 'Игрок');
+      const enemy = new Player(1, 'Враг');
 
-    player.tryAttack(enemy);
+      player.tryAttack(enemy);
 
-    expect(enemy.position).toBe(2);
-    expect(enemy.takeAttack).toHaveBeenCalledWith(20);
-  });
+      expect(enemy.position).toBe(2);
+      expect(enemy.life).toBe(remainingLife);
+    },
+  );
 
   test('chooseEnemy выбирает живого противника с минимальным life', () => {
     const player = new Player(0, 'Игрок');

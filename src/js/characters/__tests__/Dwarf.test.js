@@ -23,6 +23,20 @@ describe('Dwarf', () => {
     expect(dwarf.weapon).toBeInstanceOf(Axe);
   });
 
+  test('гном тратит ману на защиту при здоровье ниже половины от 130 HP', () => {
+    const dwarf = new Dwarf(0, 'Гном');
+    jest.spyOn(dwarf, 'getLuck').mockReturnValue(0.9);
+    dwarf.life = 65;
+
+    dwarf.takeDamage(1);
+    expect(dwarf.life).toBe(64);
+    expect(dwarf.magic).toBe(20);
+
+    dwarf.takeDamage(10);
+    expect(dwarf.life).toBe(64);
+    expect(dwarf.magic).toBe(10);
+  });
+
   test('каждый шестой удар наносится вдвое меньше при удаче больше 0.5', () => {
     const dwarf = new Dwarf(0, 'Гном');
     jest.spyOn(dwarf, 'getLuck').mockReturnValue(0.6);

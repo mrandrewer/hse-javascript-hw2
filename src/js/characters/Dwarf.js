@@ -4,9 +4,10 @@ import Knife from '../weapons/Knife';
 import Axe from '../weapons/Axe';
 
 export default class Dwarf extends Warrior {
+  static maxLife = 130;
+
   constructor(position, name) {
     super(position, name, [new Axe(), new Knife(), new Arm()]);
-    this.life = 130;
     this.attack = 15;
     this.luck = 20;
     this.description = 'Гном';

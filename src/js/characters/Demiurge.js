@@ -4,10 +4,11 @@ import Knife from '../weapons/Knife';
 import StormStaff from '../weapons/StormStaff';
 
 export default class Demiurge extends Mage {
+  static maxMagic = 120;
+
   constructor(position, name) {
     super(position, name, [new StormStaff(), new Knife(), new Arm()]);
     this.life = 80;
-    this.magic = 120;
     this.attack = 6;
     this.luck = 12;
     this.description = 'Демиург';
