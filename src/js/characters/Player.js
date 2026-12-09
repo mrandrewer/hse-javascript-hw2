@@ -73,35 +73,45 @@ export default class Player {
     return this.getLuck() > dodgeThreshold;
   }
 
-  takeAttack(damage) {
+  takeAttack(damage, logger) {
     if (this.isAttackBlocked()) {
+      logger?.(`${this.name} блокирует удар оружием «${this.weapon.name}».`);
       this.weapon.takeDamage(damage);
-      this.checkWeapon();
+      this.checkWeapon(logger);
       return;
     }
 
     if (this.dodged()) {
+      logger?.(`${this.name} уклоняется от удара.`);
       return;
     }
 
     this.takeDamage(damage);
+    logger?.(`${this.name}: здоровье ${this.life.toFixed(1)}, мана ${this.magic.toFixed(1)}.`);
+    if (this.isDead()) {
+      logger?.(`${this.name} выбывает из боя.`);
+    }
   }
 
-  checkWeapon() {
+  checkWeapon(logger) {
     if (!this.weapon.isBroken()) {
       return;
     }
 
+    const brokenWeapon = this.weapon.name;
     this.weapon = this.getNextWeapon() || new Arm();
+    logger?.(`${this.name}: оружие «${brokenWeapon}» сломалось. Теперь «${this.weapon.name}».`);
   }
 
-  tryAttack(enemy) {
+  tryAttack(enemy, logger) {
     const distance = Math.abs(enemy.position - this.position);
 
     if (distance > this.weapon.range) {
+      logger?.(`${this.name} не достаёт до цели «${enemy.name}».`);
       return;
     }
 
+    logger?.(`${this.name} атакует цель «${enemy.name}» оружием «${this.weapon.name}».`);
     this.weapon.takeDamage(10 * this.getLuck());
 
     const pointBlank = distance === 0;
@@ -109,12 +119,11 @@ export default class Player {
 
     if (pointBlank) {
       enemy.moveRight(1);
-      enemy.takeAttack(damage * 2);
-    } else {
-      enemy.takeAttack(damage);
+      logger?.(`Удар в упор. ${enemy.name} отлетает на позицию ${enemy.position}.`);
     }
 
-    this.checkWeapon();
+    enemy.takeAttack(pointBlank ? damage * 2 : damage, logger);
+    this.checkWeapon(logger);
   }
 
   chooseEnemy(players) {
@@ -139,7 +148,7 @@ export default class Player {
     }
   }
 
-  turn(players) {
+  turn(players, logger) {
     if (this.isDead()) {
       return;
     }
@@ -150,7 +159,12 @@ export default class Player {
       return;
     }
 
+    const previousPosition = this.position;
     this.moveToEnemy(enemy);
-    this.tryAttack(enemy);
+    if (this.position !== previousPosition) {
+      logger?.(`${this.name} перемещается с позиции ${previousPosition} на ${this.position}.`);
+    }
+
+    this.tryAttack(enemy, logger);
   }
 }

@@ -15,14 +15,16 @@ describe('play', () => {
   test('вызывает turn живых игроков до определения победителя', () => {
     const first = new Player(0, 'Первый');
     const second = new Player(1, 'Второй');
+    const logger = jest.fn();
 
     jest.spyOn(first, 'turn');
     jest.spyOn(second, 'turn');
 
-    play([first, second]);
+    play([first, second], logger);
 
-    expect(first.turn).toHaveBeenCalled();
-    expect(second.turn).toHaveBeenCalled();
+    expect(first.turn).toHaveBeenCalledWith([first, second], logger);
+    expect(second.turn).toHaveBeenCalledWith([first, second], logger);
+    expect(logger).toHaveBeenCalledWith('Раунд 1');
   });
 
   test('возвращает единственного выжившего после цикличного розыгрыша', () => {

@@ -180,13 +180,15 @@ describe('Player', () => {
   test('tryAttack наносит рассчитанный урон врагу', () => {
     const player = new Player(0, 'Игрок');
     const enemy = new Player(1, 'Враг');
+    const logger = jest.fn();
     jest.spyOn(player, 'getLuck').mockReturnValue(0.5);
     jest.spyOn(player, 'getDamage').mockReturnValue(10);
     jest.spyOn(enemy, 'takeAttack');
 
-    player.tryAttack(enemy);
+    player.tryAttack(enemy, logger);
 
-    expect(enemy.takeAttack).toHaveBeenCalledWith(10);
+    expect(enemy.takeAttack).toHaveBeenCalledWith(10, logger);
+    expect(logger).toHaveBeenCalledWith('Игрок атакует цель «Враг» оружием «Рука».');
   });
 
   test.each([
@@ -262,15 +264,17 @@ describe('Player', () => {
   test('turn выбирает врага, двигается к нему и атакует', () => {
     const player = new Player(0, 'Игрок');
     const enemy = new Player(5, 'Враг');
+    const logger = jest.fn();
 
     jest.spyOn(player, 'chooseEnemy').mockReturnValue(enemy);
     jest.spyOn(player, 'moveToEnemy');
     jest.spyOn(player, 'tryAttack');
 
-    player.turn([player, enemy]);
+    player.turn([player, enemy], logger);
 
     expect(player.moveToEnemy).toHaveBeenCalledWith(enemy);
-    expect(player.tryAttack).toHaveBeenCalledWith(enemy);
+    expect(player.tryAttack).toHaveBeenCalledWith(enemy, logger);
+    expect(logger).toHaveBeenCalledWith('Игрок перемещается с позиции 0 на 1.');
   });
 
   test('turn пропускает мёртвого игрока', () => {

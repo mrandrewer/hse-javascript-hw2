@@ -5,8 +5,8 @@ import Dwarf from './characters/Dwarf';
 import Crossbowman from './characters/Crossbowman';
 import Demiurge from './characters/Demiurge';
 
-export default function play(players = []) {
-  const participants = [...players];
+export default function play(players, logger) {
+  const participants = [...(players ?? [])];
   const maxTurns = participants.length * 100;
   let turns = 0;
 
@@ -16,8 +16,9 @@ export default function play(players = []) {
   ) {
     const livingPlayers = participants.filter((player) => !player.isDead());
 
+    logger?.(`Раунд ${turns + 1}`);
     livingPlayers.forEach((player) => {
-      player.turn(participants);
+      player.turn(participants, logger);
     });
 
     turns += 1;
